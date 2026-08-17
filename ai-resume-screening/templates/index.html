@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="card" action="{{ url_for('screen') }}" method="post" enctype="multipart/form-data">
+  <label for="job_description">Job Description</label>
+  <textarea
+    id="job_description"
+    name="job_description"
+    rows="8"
+    placeholder="Paste the full job description here (required skills, responsibilities, etc.)"
+    required></textarea>
+
+  <label for="resumes">Upload Resumes (PDF, DOCX, or TXT — multiple allowed)</label>
+  <input
+    type="file"
+    id="resumes"
+    name="resumes"
+    accept=".pdf,.docx,.txt"
+    multiple
+    required>
+
+  <button type="submit">Screen Resumes</button>
+</form>
+
+<section class="how-it-works">
+  <h2>How it works</h2>
+  <ol>
+    <li>Paste a job description and upload one or more candidate resumes.</li>
+    <li>Each resume's text is extracted (PDF/DOCX/TXT parsing).</li>
+    <li>The job description and resumes are converted into TF-IDF vectors and compared using cosine similarity to produce a match score.</li>
+    <li>Known technical skills are extracted from both the JD and each resume, so you can see exactly which skills matched and which are missing.</li>
+    <li>Results are ranked highest-match first, with a CSV export for sharing.</li>
+  </ol>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+We are hiring a Full Stack Developer (Fresher/0-1 year) to join our engineering team.
+
+Required Skills:
+- Strong knowledge of JavaScript, React.js, and Node.js
+- Experience with Express.js and building REST APIs
+- Familiarity with MySQL or MongoDB
+- Understanding of HTML5, CSS3, and responsive design
+- Basic knowledge of Git and GitHub for version control
+- Exposure to AWS (EC2, S3) is a plus
+- Familiarity with Python and machine learning fundamentals is a bonus
+- Strong problem-solving skills and knowledge of data structures and algorithms
+
+Responsibilities:
+- Build and maintain full-stack web applications
+- Design and implement RESTful APIs
+- Collaborate with cross-functional teams using Agile practices
+- Write clean, testable, and maintainable code

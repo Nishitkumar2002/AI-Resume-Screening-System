@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="results-header">
+  <h2>Screening Results</h2>
+  <p class="jd-preview"><strong>Job description (preview):</strong> {{ jd_preview }}...</p>
+  <div class="actions">
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">← New Screening</a>
+    <a href="{{ url_for('download_csv') }}" class="btn btn-primary">Download CSV</a>
+  </div>
+</div>
+
+{% if skipped %}
+<div class="flash">
+  <p><strong>Skipped files:</strong></p>
+  <ul>
+    {% for s in skipped %}<li>{{ s }}</li>{% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<table class="results-table">
+  <thead>
+    <tr>
+      <th>Rank</th>
+      <th>Candidate File</th>
+      <th>Match Score</th>
+      <th>Matched Skills</th>
+      <th>Missing Skills</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in results %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ r.filename }}</td>
+      <td>
+        <div class="score-bar-wrap">
+          <div class="score-bar" style="width: {{ r.match_score }}%;"></div>
+          <span>{{ r.match_score }}%</span>
+        </div>
+      </td>
+      <td>
+        {% for s in r.matched_skills %}<span class="tag tag-match">{{ s }}</span>{% endfor %}
+      </td>
+      <td>
+        {% for s in r.missing_skills %}<span class="tag tag-missing">{{ s }}</span>{% endfor %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
